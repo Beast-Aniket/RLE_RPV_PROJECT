@@ -1,0 +1,59 @@
+RLE/RPV APP - GIT UPLOAD AND STREAMLIT DEPLOY STEPS
+
+1. Before uploading to GitHub
+- Keep only source files, requirements, and needed sample/input files in git.
+- Do not upload local runtime files like rle_runtime.db, sql_dump.sql, letters/, or .venv/.
+- This project already recreates the SQLite database on startup because app.py calls init_db().
+
+2. Optional clean deployment setup
+- If you want a fresh empty deployment, delete these local generated files before git push:
+  rle_runtime.db
+  sql_dump.sql
+  letters/*.pdf
+- If you want to keep your local data on your own machine, leave them as-is. They are ignored by git now.
+
+3. Check locally before push
+- Open terminal in the project folder.
+- Run:
+  python -m venv .venv
+  .venv\Scripts\activate
+  pip install -r requirements.txt
+  streamlit run app.py
+- Confirm the app opens without import errors.
+- Stop the app after checking.
+
+4. Upload project to GitHub
+- Run these commands from the project folder:
+  git init
+  git add .
+  git commit -m "Initial Streamlit deploy"
+  git branch -M main
+  git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+  git push -u origin main
+
+5. Deploy on Streamlit Community Cloud
+- Open https://share.streamlit.io/
+- Sign in with GitHub.
+- Click New app.
+- Select your repository.
+- Branch: main
+- Main file path: app.py
+- Deploy the app.
+
+6. Important deployment notes
+- Keep requirements.txt in the root folder.
+- Main file must stay app.py unless you change the Streamlit setting.
+- SQLite is local to the Streamlit app instance. A fresh deploy starts with a fresh database.
+- Default bootstrap login is created from db.py on first run.
+- If you need existing production data later, import it again from the app after deployment.
+
+7. If Streamlit shows an error after deploy
+- Check that the repo contains app.py, requirements.txt, schema.sql, and all .py files.
+- Check that rle_runtime.db is not required for startup. This app can create it automatically.
+- Reboot the app from Streamlit Cloud settings after pushing a fix.
+- If a package error appears, update requirements.txt and push again.
+
+8. Recommended first deploy approach
+- Best option: do not upload rle_runtime.db.
+- Let Streamlit create a new database automatically.
+- Then log in and import your real data from the app.
